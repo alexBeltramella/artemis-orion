@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+.orbit {
+    max-width: 1440px;
+    min-height: 5000px;
+    position: relative;
+    margin-inline: auto;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.hero-info {
+    position: relative;
+    top: 0;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 3;
+    color: #f2f5ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-height: 750px;
+    text-align: left;
+    padding: 0px 0px 0px 80px;
+    gap: 24px;
+}
+
+.hero-kicker {
+    margin: 0 0 18px;
+    font-size: 1.1rem;
+    letter-spacing: 0.11em;
+    color: #B8B4AC;
+    font-family: "Square Space", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-kicker span {
+    color: #8B3A2F;
+    font-family: "first";
+    font-size: 0.9rem;
+}
+
+.earth-3d {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+}
+
+.earth-3d canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    background: transparent !important;
+}
+
+.path-3d {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.path-3d-canvas {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+}
+
+.path-3d-canvas canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    background: transparent !important;
+}
+
+.hero-title {
+    margin: 0;
+    letter-spacing: 0.02em;
+    font-family: "first";
+    font-weight: normal;
+    font-size: 4rem;
+}
+
+.hero-title-main {
+    width: 100%;
+    color: #B8B4AC;
+    text-align: left;
+}
+
+.hero-title-secondary {
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    color: #8B3A2F;
+}
+
+.hero-description {
+    margin: 18px 0 12px;
+    max-width: 519px;
+    font-size: 0.98rem;
+    line-height: 1.35;
+    color: rgba(232, 238, 255, 0.84);
+    font-family: "Square Space", sans-serif;
+    letter-spacing: 5%;
+}
+
+.hero-description span {
+    color: #8B3A2F;
+    font-family: "first";
+    font-size: 9px;
+}
+
+.hero-crew {
+    margin: 0;
+    font-size: 1rem;
+    color: rgba(222, 230, 255, 0.76);
+    letter-spacing: 0.04em;
+    font-family: "Square Space", sans-serif;
+}
+
+.hero-crew span {
+    color: #8B3A2F;
+}
+
+.orbit > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+
+}
+
+
+.stars-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.orbit-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #f2f5ff;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.orbit-loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.orbit-loader-panel {
+    width: min(470px, calc(100vw - 48px));
+    padding: 36px 34px 32px;
+    border: 1px solid rgba(242, 245, 255, 0.14);
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035));
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(18px);
+}
+
+.orbit-loader-kicker {
+    margin: 0 0 14px;
+    color: #8B3A2F;
+    font-family: "Square Space", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+}
+
+.orbit-loader-title {
+    margin: 0 0 26px;
+    color: #B8B4AC;
+    font-family: "first", sans-serif;
+    font-size: clamp(2.1rem, 1vw, 4.1rem);
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.orbit-loader-track {
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(242, 245, 255, 0.14);
+}
+
+.orbit-loader-progress {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8B3A2F, #f2f5ff);
+    transition: width 0.25s ease;
+}
+
+.orbit-loader-percent {
+    margin: 16px 0 0;
+    color: rgba(242, 245, 255, 0.72);
+    font-family: "Square Space", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-align: right;
+}
+
+.orbit-webgl-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #f2f5ff;
+}
+
+.orbit-webgl-message {
+    margin: 0;
+    color: rgba(242, 245, 255, 0.72);
+    font-family: "Square Space", sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+
+
+.earth {
+    transform-origin: center;
+}
+
+.moon {
+    transform-origin: center;
+}
+
+.recorrido {
+    width: 100%;
+    position: relative;
+    overflow: visible;
+    z-index: 2;
+}
+
+.ship {
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+
+.artemis-canvas-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.artemis-canvas-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+
+
+@media (max-width: 768px) {
+    .hero-info {
+        top: 100px;
+        left: 20px;
+        width: min(90vw, 540px);
+    }
+
+    .hero-description {
+        font-size: 0.88rem;
+    }
+
+    .hero-crew {
+        font-size: 0.72rem;
+    }
+
+    .ship {
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ship,
+    .moon,
+    .earth {
+        animation: none !important;
+        transition: none !important;
+    }
+}

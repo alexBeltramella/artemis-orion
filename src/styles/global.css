@@ -1,0 +1,57 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "ActiveSpaceDemoOutLine";
+    src: url("../assets/fonts/ActiveSpaceDemoOutline.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "ActiveSpaceDemoRegular";
+    src: url("../assets/fonts/ActiveSpaceDemoRegular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: "first";
+    src: url("../assets/fonts/first.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Square Space";
+    src: url("../assets/fonts/Square\ Space.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --font-sans: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0a080e;
+    color: white;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
