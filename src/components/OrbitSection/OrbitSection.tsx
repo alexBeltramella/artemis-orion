@@ -68,6 +68,7 @@ const ORION_SPACECRAFT = {
   scrollDistance: 6000,
 };
 
+
 const ORION_SCROLL_STAGES = [
   {
     id: "earth-orbit-approach",
